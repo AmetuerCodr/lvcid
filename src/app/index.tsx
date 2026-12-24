@@ -23,12 +23,7 @@ export default function App() {
           backgroundColor: colors.darkBlue,
           paddingHorizontal: space.lg
         }}>
-        {!currentSubject ? (
-          <>
-            <Focus addSubject={setCurrentSubject} />
-            <FocusHistory history={focusHistory} />
-          </>
-        ) : (
+        {(
           <Timer
             focusSubject={currentSubject}
             onTimerEnd={(subject: string) => {
@@ -41,3 +36,5 @@ export default function App() {
     </SafeAreaProvider>
   );
 }
+{/*<Focus addSubject={setCurrentSubject} />
+<FocusHistory history={focusHistory} />*/}

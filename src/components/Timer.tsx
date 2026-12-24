@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { View, Text, Vibration } from 'react-native';
 import { ProgressBar } from 'react-native-paper';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -20,8 +20,8 @@ type TimerProps = {
 export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) => {
   const [isStarted, setIsStarted] = useState(false);
   const [progress, setProgress] = useState(1);
-  const [minutes, setMinutes] = useState(0.1);
-  
+  const [minutes, setMinutes] = useState(20);
+
   useKeepAwake();
 
   const onEnd = (reset: () => void) => {
@@ -46,16 +46,6 @@ export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) =>
           <Text
             style={{
               textAlign: 'center',
-              color: colors.textMuted,
-              fontSize: font.md * 1.25,
-              letterSpacing: 1,
-              textTransform: 'uppercase',
-            }}>
-            Focusing on:
-          </Text>
-          <Text
-            style={{
-              textAlign: 'center',
               color: colors.white,
               fontSize: font.lg,
               fontWeight: 'bold',
@@ -67,11 +57,11 @@ export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) =>
       </View>
 
       <View style={{ paddingHorizontal: space.sm }}>
-        <ProgressBar
+        {/*<ProgressBar
           style={{ height: space.sm, borderRadius: space.sm / 2 }}
           progress={progress}
           color={colors.progressBar}
-        />
+        />*/}
       </View>
 
       <View style={{ flex: 0.15, alignItems: 'center', paddingTop: space.lg }}>

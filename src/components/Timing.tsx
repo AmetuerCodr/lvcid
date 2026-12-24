@@ -16,8 +16,8 @@ export const Timing = ({ onChangeTime }: timingProps ) => {
       <View style={{ flex: 1, alignItems: 'center', marginHorizontal: space.sm / 2, marginTop: space.sm * 1.5 }}>
         <LvButton
           size={65}
-          title='10'
-          onPress={() => onChangeTime(10)}
+          title='1'
+          onPress={() => onChangeTime(1)}
           style={{ borderColor: colors.progressBar }}
           textStyle={{ color: colors.progressBar }}
           />
