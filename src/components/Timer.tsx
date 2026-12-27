@@ -8,6 +8,7 @@ import { colors } from '@/utils/colors';
 import { space, font } from '@/utils/sizes';
 import { PATTERN } from '@/utils/patterns';
 import { Timing } from './Timing';
+import Tabs from '@/components/ui/mytabs';
 
 
 type TimerProps = {
@@ -37,6 +38,8 @@ export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) =>
   return (
     <View style={{ flex: 1 }}>
       <View style={{ flex: 0.45, justifyContent: 'center', alignItems: 'center' }}>
+
+        <Tabs />
         
         <Countdown
           minutes={minutes}
@@ -45,14 +48,6 @@ export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) =>
           onEnd={onEnd}
         />
       </View>
-
-      {/*<View style={{ paddingHorizontal: space.sm }}>
-        <ProgressBar
-          style={{ height: space.sm, borderRadius: space.sm / 2 }}
-          progress={progress}
-          color={"#22d3ee"}
-        />
-      </View>*/}
 
       <View style={{ flex: 0.15, alignItems: 'center', paddingTop: space.lg }}>
         <Text

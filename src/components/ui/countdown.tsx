@@ -8,16 +8,6 @@ import { View, Text, useWindowDimensions } from 'react-native';
 import { colors } from '@/utils/colors';
 import { space } from '@/utils/sizes';
 
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-  TabsTriggerText,
-  TabsIndicator,
-} from '@/components/ui/tabs';
-
-
 type CountdownProps = {
   minutes: number,
   isPaused: boolean,
@@ -96,24 +86,6 @@ export const Countdown = ({
         // paddingVertical: space.lg,
         // paddingHorizontal: space.xxxl
       }}>
-      
-      <Tabs defaultValue="tab1">
-        <TabsList>
-          <TabsTrigger value="tab1">
-            <TabsTriggerText>Tab 1</TabsTriggerText>
-          </TabsTrigger>
-          <TabsTrigger value="tab2">
-            <TabsTriggerText>Tab 2</TabsTriggerText>
-          </TabsTrigger>
-          <TabsIndicator />
-        </TabsList>
-        <TabsContent value="tab1">
-          <Text style={{color: "white"}} >Content for Tab 1</Text>
-        </TabsContent>
-        <TabsContent value="tab2">
-          <Text style={{color: "white"}} >Content for Tab 2</Text>
-        </TabsContent>
-      </Tabs>
 
       <Text
         style={{
