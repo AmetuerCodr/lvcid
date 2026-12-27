@@ -1,9 +1,8 @@
-import { StyleSheet, Text, TouchableOpacity } from 'react-native';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { View, StatusBar } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { colors } from '../utils/colors';
-import { space, font } from '../utils/sizes';
+import { colors } from '@/utils/colors';
+import { space } from '@/utils/sizes';
 import { Focus } from '@/components/Focus';
 import { Timer } from '@/components/Timer';
 import { FocusHistory } from '@/components/Focushistory';
@@ -16,7 +15,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle='light-content' backgroundColor={colors.darkBlue} />
+      <StatusBar barStyle='light-content' />
       <SafeAreaView
         style={{
           flex: 1,
@@ -28,7 +27,7 @@ export default function App() {
           <Timer
             focusSubject={currentSubject}
             onTimerEnd={(subject: string) => {
-              setFocusHistory([...focusHistory, subject]);
+              setFocusHistory((history) => [...history, subject]);
             }}
             clearSubject={() => setCurrentSubject(null)}
           />

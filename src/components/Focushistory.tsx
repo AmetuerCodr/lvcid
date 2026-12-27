@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, FlatList } from 'react-native';
-import { colors } from '../utils/colors';
-import { font, space } from '../utils/sizes';
+import { colors } from '@/utils/colors';
+import { font, space } from '@/utils/sizes';
 
 
 type focusHistoryProps = {

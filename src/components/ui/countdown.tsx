@@ -1,20 +1,26 @@
 import React from 'react';
 import {
-  useRef,
   useState,
   useEffect,
   useCallback
 } from 'react';
-import { View, Text, Pressable, useWindowDimensions, StyleSheet } from 'react-native';
-import Tabs from "@/components/ui/tabs"
+import { View, Text, useWindowDimensions } from 'react-native';
 import { colors } from '@/utils/colors';
-import { font, space } from '@/utils/sizes';
-type TimerActiveState = "1" | "2" | "3";
+import { space } from '@/utils/sizes';
+
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  TabsTriggerText,
+  TabsIndicator,
+} from '@/components/ui/tabs';
+
 
 type CountdownProps = {
   minutes: number,
   isPaused: boolean,
-  timerState: TimerActiveState[],
   onProgress: (progress: number) => void;
   onEnd: (reset: () => void) => void;
 }
@@ -28,9 +34,7 @@ export const Countdown = ({
   isPaused,
   onProgress,
   onEnd,
-  timerState,
 }: CountdownProps) => {
-  const interval = useRef<ReturnType<typeof setInterval> | null>(null);
   const [millis, setMillis] = useState<number>(minutesToMillis(minutes));
   const [dynamicTimerFontSize, setDynamicTimerFontSize] = useState<number>(32);
   const { width, height, fontScale } = useWindowDimensions();
@@ -38,22 +42,9 @@ export const Countdown = ({
   
   const reset = useCallback(() => {
     setMillis(minutesToMillis(minutes));
-}, [minutes]);
-
-  const countDown = useCallback(() => {
-    setMillis((time) => {
-      if (time === 0) {
-        if (interval.current) clearInterval(interval.current);
-        onEnd(reset);
-        return time;
-      }
-      return time - 1000;
-    });
-  }, [onEnd, reset]);
-
-  useEffect(() => {
-    setMillis(minutesToMillis(minutes));
   }, [minutes]);
+
+  useEffect(reset, [reset]);
 
   useEffect(() => {
     const baseSize = Math.min(width, height);
@@ -66,17 +57,20 @@ export const Countdown = ({
   }, [millis, minutes, onProgress]);
 
   useEffect(() => {
-    if (isPaused) {
-      if (interval.current) clearInterval(interval.current);
-      return;
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      setMillis((time) => Math.max(0, time - 1000));
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isPaused, minutes]);
+
+  useEffect(() => {
+    if (!isPaused && millis === 0) {
+      onEnd(reset);
     }
-
-    interval.current = setInterval(countDown, 1000);
-
-    return () => {
-      if (interval.current) clearInterval(interval.current);
-    };
-  }, [isPaused, countDown]);
+  }, [isPaused, millis, onEnd, reset]);
 
   function updateTimer (childData: object) {
     console.log(childData)
@@ -102,10 +96,26 @@ export const Countdown = ({
         // paddingVertical: space.lg,
         // paddingHorizontal: space.xxxl
       }}>
-      <Tabs/>
-      <Text
+      
+      <Tabs defaultValue="tab1">
+        <TabsList>
+          <TabsTrigger value="tab1">
+            <TabsTriggerText>Tab 1</TabsTriggerText>
+          </TabsTrigger>
+          <TabsTrigger value="tab2">
+            <TabsTriggerText>Tab 2</TabsTriggerText>
+          </TabsTrigger>
+          <TabsIndicator />
+        </TabsList>
+        <TabsContent value="tab1">
+          <Text style={{color: "white"}} >Content for Tab 1</Text>
+        </TabsContent>
+        <TabsContent value="tab2">
+          <Text style={{color: "white"}} >Content for Tab 2</Text>
+        </TabsContent>
+      </Tabs>
 
-        // padding: 4 * fontScale
+      <Text
         style={{
           fontSize: dynamicTimerFontSize,
           fontWeight: 'bold',

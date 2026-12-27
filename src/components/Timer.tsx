@@ -1,18 +1,17 @@
 import { useState } from 'react';
-import { View, Text, Vibration, Pressable } from 'react-native';
-import CardContainer from '@/components/ui/card';
+import { View, Text, Vibration } from 'react-native';
 import { ProgressBar } from 'react-native-paper';
 import { useKeepAwake } from 'expo-keep-awake';
 import { Countdown } from '@/components/ui/countdown';
 import { LvButton } from '@/components/ui/LvButton';
-import { colors } from '../utils/colors';
-import { space, font } from '../utils/sizes';
-import { PATTERN } from '../utils/patterns';
+import { colors } from '@/utils/colors';
+import { space, font } from '@/utils/sizes';
+import { PATTERN } from '@/utils/patterns';
 import { Timing } from './Timing';
 
 
 type TimerProps = {
-  focusSubject: string;
+  focusSubject: string | null;
   clearSubject: () => void;
   onTimerEnd: (subject: string) => void;
 };
@@ -30,14 +29,16 @@ export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) =>
     setIsStarted(false);
     setProgress(1);
     reset();
-    onTimerEnd(focusSubject);
+    if (focusSubject !== null) {
+      onTimerEnd(focusSubject);
+    }
   };
 
   return (
     <View style={{ flex: 1 }}>
       <View style={{ flex: 0.45, justifyContent: 'center', alignItems: 'center' }}>
+        
         <Countdown
-          timerState='1'
           minutes={minutes}
           isPaused={!isStarted}
           onProgress={setProgress}

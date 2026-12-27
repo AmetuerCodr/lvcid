@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { View, Text } from 'react-native';
 import { TextInput } from 'react-native-paper';
 import { LvButton } from '@/components/ui/LvButton';
-import { space, font } from '../utils/sizes';
-import { colors } from '../utils/colors';
+import { space, font } from '@/utils/sizes';
+import { colors } from '@/utils/colors';
 
 
 type FocusProps = {

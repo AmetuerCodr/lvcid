@@ -1,8 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
 import { LvButton } from '@/components/ui/LvButton';
-import { colors } from '../utils/colors';
-import { space } from '../utils/sizes';
+import { colors } from '@/utils/colors';
+import { space } from '@/utils/sizes';
 import { ReanimatedLogLevel } from 'react-native-reanimated';
 
 
