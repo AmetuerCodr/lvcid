@@ -1,5 +1,6 @@
 export const colors = {
   white: '#FAFAFA',
+  zinc: "#09090b",
   darkBlue: '#1B1A3C',
   mediumBlue: '#2D2B55',
   lightBlue: '#3E3D6B',

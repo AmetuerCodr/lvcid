@@ -4,7 +4,8 @@ export const font = {
   lg: 24,
   xl: 32,
   xxl: 40,
-  xxxl: 80
+  xxxl: 80,
+  superlarge: 300
 };
 
 export const space = {

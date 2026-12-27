@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { View, Text, Vibration } from 'react-native';
+import { View, Text, Vibration, Pressable } from 'react-native';
+import CardContainer from '@/components/ui/card';
 import { ProgressBar } from 'react-native-paper';
 import { useKeepAwake } from 'expo-keep-awake';
 import { Countdown } from '@/components/ui/countdown';
@@ -20,7 +21,7 @@ type TimerProps = {
 export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) => {
   const [isStarted, setIsStarted] = useState(false);
   const [progress, setProgress] = useState(1);
-  const [minutes, setMinutes] = useState(20);
+  const [minutes, setMinutes] = useState(25);
 
   useKeepAwake();
 
@@ -36,33 +37,21 @@ export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) =>
     <View style={{ flex: 1 }}>
       <View style={{ flex: 0.45, justifyContent: 'center', alignItems: 'center' }}>
         <Countdown
+          timerState='1'
           minutes={minutes}
           isPaused={!isStarted}
           onProgress={setProgress}
           onEnd={onEnd}
         />
-
-        <View style={{ paddingTop: space.xl }}>
-          <Text
-            style={{
-              textAlign: 'center',
-              color: colors.white,
-              fontSize: font.lg,
-              fontWeight: 'bold',
-              marginTop: space.sm / 2
-            }}>
-            {focusSubject}
-          </Text>
-        </View>
       </View>
 
-      <View style={{ paddingHorizontal: space.sm }}>
-        {/*<ProgressBar
+      {/*<View style={{ paddingHorizontal: space.sm }}>
+        <ProgressBar
           style={{ height: space.sm, borderRadius: space.sm / 2 }}
           progress={progress}
-          color={colors.progressBar}
-        />*/}
-      </View>
+          color={"#22d3ee"}
+        />
+      </View>*/}
 
       <View style={{ flex: 0.15, alignItems: 'center', paddingTop: space.lg }}>
         <Text
@@ -82,7 +71,9 @@ export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) =>
         </View>
       </View>
 
-      <View style={{ flex: 0.25, justifyContent: 'center', alignItems: 'center' }}>
+      
+
+      <View style={{ flex: 0.25, justifyContent: "center", alignItems: "center" }}>
         {!isStarted ? (
           <LvButton
             title="Start"
@@ -94,13 +85,13 @@ export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) =>
           <LvButton
             title="Pause"
             onPress={() => setIsStarted(!isStarted)}
-            style={{ borderColor: colors.accentYellow }}
+            style={{ borderColor: colors.accentYellow, width: 100, height: 50, }}
             textStyle={{ color: colors.accentYellow }}
           />
         )}
       </View>
 
-      <View style={{ flex: 0.1, justifyContent: 'center', alignItems: 'center', paddingBottom: space.md }}>
+      {/*<View style={{ flex: 0.1, justifyContent: 'center', alignItems: 'center', paddingBottom: space.md }}>
         <LvButton
           size={75}
           title="✖"
@@ -108,7 +99,7 @@ export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) =>
           style={{ borderColor: colors.accent }}
           textStyle={{ color: colors.accent }}
         />
-      </View>
+      </View>*/}
     </View>
   );
 };

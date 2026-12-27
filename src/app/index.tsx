@@ -20,9 +20,10 @@ export default function App() {
       <SafeAreaView
         style={{
           flex: 1,
-          backgroundColor: colors.darkBlue,
+          backgroundColor: colors.zinc,
           paddingHorizontal: space.lg
         }}>
+        <View></View>
         {(
           <Timer
             focusSubject={currentSubject}
