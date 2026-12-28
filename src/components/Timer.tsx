@@ -9,6 +9,7 @@ import { space, font } from '@/utils/sizes';
 import { PATTERN } from '@/utils/patterns';
 import { Timing } from './Timing';
 import Tabs from '@/components/ui/mytabs';
+import type { SelectedTabs } from '@/components/ui/mytabs';
 
 
 type TimerProps = {
@@ -19,9 +20,10 @@ type TimerProps = {
 
 
 export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) => {
+  
   const [isStarted, setIsStarted] = useState(false);
-  const [progress, setProgress] = useState(1);
   const [minutes, setMinutes] = useState(25);
+  const [timerMode, setTimerMode] = useState<SelectedTabs>("pomodoro");
 
   useKeepAwake();
 
@@ -35,12 +37,31 @@ export const Timer = ({ focusSubject, clearSubject, onTimerEnd }: TimerProps) =>
     }
   };
 
+  console.log(timerMode);
+
+  const modes: Record<SelectedTabs, number> = {
+    pomodoro: 25,
+    shortBreak: 5,
+    longBreak: 10
+  }
+
+  const names: Record<SelectedTabs, string> = {
+    pomodoro: "Pomodoro",
+    shortBreak: "Short Break",
+    longBreak: "Long Break"
+  }
+
   return (
     <View style={{ flex: 1 }}>
       <View style={{ flex: 0.45, justifyContent: 'center', alignItems: 'center' }}>
 
-        <Tabs />
-        
+        {/*<Tabs onModeChange={setTimerMode} />*/}
+
+        <Tabs onModeChange={(item) => {
+          setTimerMode(item);
+          setMinutes(modes[item]);
+
+        } } />
         <Countdown
           minutes={minutes}
           isPaused={!isStarted}

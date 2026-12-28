@@ -1,16 +1,18 @@
 import { Text, View, StyleSheet, Pressable } from "react-native";
 import { useState } from "react";
 
-type SelectedTabs = "Pomodoro" | "Short Break" | "Long Break";
+type SelectedTabs = "pomodoro" | "shortBreak" | "longBreak";
+
+export type { SelectedTabs };
 
 type TabsProps = {
   onModeChange: (timerMode: SelectedTabs) => void;
 }
 
 export default function Tabs({onModeChange}: TabsProps) {
-  const tabs: SelectedTabs[] = ["Pomodoro", "Short Break", "Long Break"];
+  const tabs = ["Pomodoro", "Short Break", "Long Break"];
 
-  const [timerMode, settimerMode] = useState<SelectedTabs>("Pomodoro");
+  const [timerMode, setTimerMode] = useState<SelectedTabs>("pomodoro");
 
   return (
     <View
@@ -29,7 +31,8 @@ export default function Tabs({onModeChange}: TabsProps) {
           <View key={item}>
             <Pressable
               onPress={() => {
-                settimerMode(item);
+                setTimerMode(item);
+                onModeChange(item);
               }}
             >
               <Text
