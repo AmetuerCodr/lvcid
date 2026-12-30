@@ -72,19 +72,15 @@ export const Countdown = ({
   return (
     <View
       style={{
-        // backgroundColor: 'rgba(94, 132, 226, 0.15)',
         borderRadius: space.lg,
         width: '90%',
-        maxWidth: 750,
-        height: '90%',
+        maxWidth: 650,
+        height: '60%',
         maxHeight: 500,
+        margin: 10,
         alignItems: 'center',
         justifyContent: 'center',
-        borderWidth: 1,
-        borderColor: 'rgba(94, 132, 226, 0.3)',
         padding: 1,
-        // paddingVertical: space.lg,
-        // paddingHorizontal: space.xxxl
       }}>
 
       <Text
@@ -101,7 +97,3 @@ export const Countdown = ({
     </View>
   );
 };
-
-  // TODO ONLY ALLOW FOR ONE TAB TO BE ACTIVE (HIGHLIGHTED WHITE) AT A TIME
-  
-

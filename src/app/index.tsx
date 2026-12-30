@@ -1,11 +1,8 @@
 import { useState } from 'react';
 import { View, StatusBar } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { colors } from '@/utils/colors';
 import { space } from '@/utils/sizes';
-import { Focus } from '@/components/Focus';
 import { Timer } from '@/components/Timer';
-import { FocusHistory } from '@/components/Focushistory';
 
 
 
@@ -19,7 +16,6 @@ export default function App() {
       <SafeAreaView
         style={{
           flex: 1,
-          backgroundColor: colors.zinc,
           paddingHorizontal: space.lg
         }}>
         <View></View>

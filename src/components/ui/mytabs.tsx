@@ -1,18 +1,24 @@
-import { Text, View, StyleSheet, Pressable } from "react-native";
-import { useState } from "react";
+import { View, StyleSheet, Pressable } from "react-native";
+import Animated, { useReducedMotion } from "react-native-reanimated";
 
 type SelectedTabs = "pomodoro" | "shortBreak" | "longBreak";
 
 export type { SelectedTabs };
 
 type TabsProps = {
+  selectedMode: SelectedTabs;
   onModeChange: (timerMode: SelectedTabs) => void;
 }
 
-export default function Tabs({onModeChange}: TabsProps) {
-  const tabs = ["Pomodoro", "Short Break", "Long Break"];
+export default function Tabs({ selectedMode, onModeChange }: TabsProps) {
+  const tabs: SelectedTabs[] = ["pomodoro", "shortBreak", "longBreak"];
+  const reduceMotion = useReducedMotion();
 
-  const [timerMode, setTimerMode] = useState<SelectedTabs>("pomodoro");
+  const names: Record<SelectedTabs, string> = {
+    pomodoro: "Pomodoro",
+    shortBreak: "Short Break",
+    longBreak: "Long Break"
+  }
 
   return (
     <View
@@ -24,25 +30,25 @@ export default function Tabs({onModeChange}: TabsProps) {
         paddingHorizontal: 16,
       }}
     >
-      {tabs.map((item: SelectedTabs) => {
-        const isSelected = timerMode == item;
+      {tabs.map((item) => {
+        const isSelected = selectedMode === item;
 
         return (
           <View key={item}>
-            <Pressable
-              onPress={() => {
-                setTimerMode(item);
-                onModeChange(item);
-              }}
-            >
-              <Text
+            <Pressable onPress={() => onModeChange(item)}>
+              <Animated.Text
                 style={[
                   styles.countdownTextStyles,
                   isSelected && styles.activeTab,
+                  {
+                    transitionProperty: ["backgroundColor", "color"],
+                    transitionDuration: reduceMotion ? 0 : 200,
+                    transitionTimingFunction: "ease-out",
+                  },
                 ]}
               >
-                {item}
-              </Text>
+                {names[item]}
+              </Animated.Text>
             </Pressable>
           </View>
         );
